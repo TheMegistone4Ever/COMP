@@ -45,7 +45,7 @@ class CenterLinearFirst(CenterSolver):
 
         # Optimality Equality Constraint: d_e^T * y_e = f_c_opt_e
         element_solver.solver.Add(
-            lp_sum(self.data.coeffs_functional[element_index][i] * element_solver.get_plan_component(i)
+            lp_sum(self.data.coeffs_functional[element_index][i] * element_solver.y_e[i]
                    for i in range(element_solver.data.config.num_decision_variables))
             == self.f_c_opt[element_index]
         )
