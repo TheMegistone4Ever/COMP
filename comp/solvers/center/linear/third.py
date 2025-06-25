@@ -17,11 +17,11 @@ class CenterLinearThird(CenterSolver):
         Initialize the CenterLinearThird solver.
 
         This solver implements a weighted balance strategy.
-        It iterates through various weight (w) values for each element, solving the element’s problem
-        with a combined goal (center’s objective + w * element’s objective).
-        It then selects the `w` for each element that maximizes the element’s own objective function.
+        It iterates through various weight (w_e) values for each element, solving the element’s problem
+        with a combined goal (center’s objective + w_e * element’s objective).
+        It then selects the `w_e` for each element that maximizes the element’s own objective function.
 
-        Initializes attributes to store solutions for all `w` values and the chosen solution
+        Initializes attributes to store solutions for all `w_e` values and the chosen solution
         for each element.
 
         :param data: The CenterData object containing configuration and parameters for the center.
@@ -41,7 +41,7 @@ class CenterLinearThird(CenterSolver):
         """
         Modify the objective function of an element’s solver to incorporate a weight `w_scalar`.
 
-        The objective becomes: Max (d_e^T * y_e + w_scalar * c_e^T * y_plan_component).
+        The objective becomes: Max (d_e^T * y_e + w_e * c_e^T * y_plan_component).
         - d_e are the center’s coefficients for element `e`.
         - c_e are the element’s own coefficients.
         - y_e are the element’s decision variables relevant to the center’s part of the objective.
@@ -88,7 +88,7 @@ class CenterLinearThird(CenterSolver):
         """
         This method fulfills the `CenterSolver` abstract interface requirement.
         For `CenterLinearThird`’s specific weighted balance strategy, the primary logic for
-        modifying element goals with various weights `w` is handled within its overridden
+        modifying element goals with various weights `w_e` is handled within its overridden
         `coordinate` method, which uses `_solve_element_for_specific_w` and, in turn,
         `_modify_element_objective_with_w`.
 
@@ -107,7 +107,7 @@ class CenterLinearThird(CenterSolver):
 
     def _solve_element_for_specific_w(self, e: int, element_data_copy: ElementData, w_scalar: float) -> ElementSolution:
         """
-        Create and solve an element’s optimization problem for a specific weight `w_scalar`.
+        Create and solve an element’s optimization problem for a specific weight `w_e`.
 
         A new element solver is instantiated, its goal is modified using
         `_modify_element_objective_with_w`, and then it is solved.
@@ -128,17 +128,17 @@ class CenterLinearThird(CenterSolver):
         Coordinate the optimization process for all elements using the weighted balance strategy.
 
         If not already set up, this method performs the following steps:
-        1. For each element and for each weight `w` specified in `element_data.w`:
-           A. Creates a task to solve the element’s subproblem with that `w`.
-           B. The subproblem’s objective is Max (d_e^T * y_e + w * c_e^T * y_plan_component).
+        1. For each element and for each weight `w_e` specified in `element_data.w`:
+           A. Creates a task to solve the element’s subproblem with that `w_e`.
+           B. The subproblem’s objective is Max (d_e^T * y_e + w_e * c_e^T * y_plan_component).
         2. Execute these tasks, potentially in parallel.
-        3. Stores all solutions (for each `w`) in `self.all_element_solutions`.
+        3. Stores all solutions (for each `w_e`) in `self.all_element_solutions`.
         4. For each element:
-           A. Iterates through its solutions obtained for different `w` values.
-           B. Select the `w` and corresponding solution that maximizes the element’s
+           A. Iterates through its solutions obtained for different `w_e` values.
+           B. Select the `w_e` and corresponding solution that maximizes the element’s
               own quality functional (c_e^T * y_plan_component), calculated by
               `calculate_element_own_quality`.
-           C. Stores best selected `w` and solution in `self.chosen_element_solutions_info`.
+           C. Stores best selected `w_e` and solution in `self.chosen_element_solutions_info`.
            D. Appends the chosen `ElementSolution` to `self.element_solutions` (used by base class).
         5. It marks the setup as done.
 
@@ -206,14 +206,14 @@ class CenterLinearThird(CenterSolver):
 
         This extends the base `CenterSolver.print_results()` method.
         For each element, it prints:
-        - A table showing results for all evaluated `w` values, including:
-            - `w` value
+        - A table showing results for all evaluated `w_e` values, including:
+            - `w_e` value
             - Element’s functional value (c^T * y_plan_component)
             - Center’s contribution to the objective (d^T * y_e)
-            - Combined objective value (d^T * y_e + w * c^T * y_plan_component)
-            - An indicator (*) for the chosen `w` value.
+            - Combined objective value (d^T * y_e + w_e * c^T * y_plan_component)
+            - An indicator (*) for the chosen `w_e` value.
         - Detailed information about the solution chosen for that element:
-            - Chosen `w`
+            - Chosen `w_e`
             - Chosen plan (y_e)
             - Chosen element functional value
             - Chosen center contribution

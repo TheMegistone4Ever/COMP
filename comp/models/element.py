@@ -56,7 +56,7 @@ class ElementData(BaseData):
     resource_constraints: Tuple[Optional[ndarray], ndarray, ndarray]  # b_e, b_e_1, b_e_2
     aggregated_plan_costs: ndarray  # A_e
 
-    delta: Optional[float] = None  # delta_e
+    delta: Optional[float] = None  # Δ_e
     w: Optional[ndarray] = None  # w_e
 
     def copy(self) -> Self:
@@ -66,7 +66,7 @@ class ElementData(BaseData):
         This method generates a new ElementData object with all its mutable
         attributes (numpy arrays) copied, ensuring that modifications to the
         new instance do not affect the original.
-        Immutable attributes like delta and w are assigned directly.
+        Immutable attributes like Δ and w are assigned directly.
 
         :return: A new ElementData instance that is a deep copy of the original.
         """

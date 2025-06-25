@@ -69,7 +69,7 @@ class ElementLinearFirst(ElementSolver):
 
         Retrieves the plan values for the decision variables y_e.
 
-        :return: A dictionary with one key "y_e" mapping to a list of float solution values.
+        :return: A dictionary with one key `y_e` mapping to a list of float solution values.
         """
 
         return {

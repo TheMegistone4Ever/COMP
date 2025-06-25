@@ -8,8 +8,7 @@ def new_element_solver(data: ElementData) -> ElementSolver:
     Create a specific element solver instance based on the element type in data.
 
     This factory function inspects the `data.config.type` (ElementType enum)
-    and returns an appropriate subclass of ElementSolver (e.g., ElementLinearFirst,
-    ElementLinearSecond).
+    and returns an appropriate subclass of ElementSolver (e.g., ElementLinearFirst, ElementLinearSecond).
 
     :param data: The ElementData object containing the configuration, including the element type.
     :raises ValueError: If the `data.config.type` is unknown or not supported.

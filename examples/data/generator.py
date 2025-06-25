@@ -53,7 +53,7 @@ class DataGenerator:
 
         Creates an ElementData instance with randomly generated configuration (type, ID),
         functional coefficients, resource constraints, aggregated plan costs, and
-        default delta/w values.
+        default Δ/w values.
         The number of decision variables and constraints are taken from the generator’s `num_decision_variables`
         and `num_constraints` lists.
 

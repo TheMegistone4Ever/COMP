@@ -30,7 +30,7 @@ class CenterLinearSecond(CenterSolver):
         Add specific constraints and modify the goal for an element’s solver for the second linear model.
 
         Ensures the element solver is set up (without its default goal).
-        Adds an inequality constraint: c_e^T * y_e >= f_el_opt_e * (1 - delta_e).
+        Adds an inequality constraint: c_e^T * y_e >= f_el_opt_e * (1 - Δ_e).
         Then, set the element’s goal to maximize d_e^T * y_e.
 
         :param element_index: The index of the element whose solver is being modified.
@@ -40,7 +40,7 @@ class CenterLinearSecond(CenterSolver):
         if not element_solver.setup_done:
             element_solver.setup(set_objective=False)
 
-        # Optimality Inequality Constraint: c_e^T * y_e >= f_el_opt_e * (1 - delta_e)
+        # Optimality Inequality Constraint: c_e^T * y_e >= f_el_opt_e * (1 - Δ_e)
         element_solver.solver.Add(
             lp_sum(element_solver.data.coeffs_functional[i] * element_solver.get_plan_component(i)
                    for i in range(element_solver.data.config.num_decision_variables))

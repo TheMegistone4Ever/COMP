@@ -19,7 +19,7 @@ class CenterLinkedFirst(CenterSolver):
         Initialize the CenterLinkedFirst solver.
 
         Sets up the base solver, creates an OR-Tools GLOP solver instance for the linked problem,
-        and initializes variables for decision variables (y, y_star) and allocated resources (b).
+        and initializes variables for decision variables (y_e, y_star_e) and allocated resources (b).
 
         :param data: The CenterData object containing configuration for the center problem.
         """
@@ -248,7 +248,7 @@ class CenterLinkedFirst(CenterSolver):
         """
         Calculate the center’s overall quality functional for the linked model.
 
-        This is the sum of (d_e^T * y_e) over all elements, based on the solved `y` variables.
+        This is the sum of (d_e^T * y_e) over all elements, based on the solved `y_e` variables.
         Returns both a string representation of individual sums and the total sum.
 
         :return: A tuple containing a string representation of the sums for each element
@@ -289,7 +289,7 @@ class CenterLinkedFirst(CenterSolver):
                 ("Element Functional Coefficients", stringify(solver_e.data.coeffs_functional)),
                 ("Element Resource Constraints", stringify(solver_e.data.resource_constraints)),
                 ("Element Aggregated Plan Costs", stringify(solver_e.data.aggregated_plan_costs)),
-                ("Element Delta", stringify(solver_e.data.delta)),
+                ("Element Δ", stringify(solver_e.data.delta)),
             ]
 
             tab_out(f"\nInput data for element {stringify(solver_e.data.config.id)}", input_data)

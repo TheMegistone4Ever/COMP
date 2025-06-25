@@ -198,7 +198,7 @@ class ElementSolver(BaseSolver[ElementData]):
         ]
 
         if self.data.delta is not None:
-            input_data.append(("Element Delta", stringify(self.data.delta)))
+            input_data.append(("Element Δ", stringify(self.data.delta)))
 
         if self.data.w is not None:
             input_data.append(("Element W", stringify(self.data.w)))
@@ -213,7 +213,7 @@ class ElementSolver(BaseSolver[ElementData]):
 
         Checks dimensions of various coefficient arrays and constraint vectors
         against configured numbers of decision variables and constraints.
-        It also validates non-negativity of delta and ID, and positivity of
+        It also validates non-negativity of Δ and ID, and positivity of
         variable/constraint counts.
         """
 
@@ -238,7 +238,7 @@ class ElementSolver(BaseSolver[ElementData]):
         if self.data.delta is not None:
             assert_non_negative(
                 self.data.delta,
-                "data.delta"
+                "data.Δ"
             )
         if self.data.w is not None:
             for w in self.data.w:
