@@ -9,7 +9,7 @@ It provides tools to find compromise solutions that balance the interests of a c
 The library implements various mathematical models (linear and preparatory work for combinatorial) and coordination
 strategies based on the [research](https://doi.org/10.20998/2079-0023.2023.02.01)
 of [Prof. O. A. Pavlov](https://orcid.org/0000-0002-6524-6410)
-and [Bachelor M. Ye. Kyselov](https://orcid.org/0009-0005-3686-3419).
+and [M. Ye. Kyselov](https://orcid.org/0009-0005-3686-3419).
 It also includes a graphical user interface (GUI) for easier interaction, data management, and visualization of results.
 
 The package is available on PyPI: [`lp-comp`](https://pypi.org/project/lp-comp/).
@@ -147,7 +147,7 @@ and constraints.
 The library implements three primary strategies for linear models, based on
 the [work](https://doi.org/10.20998/2079-0023.2023.02.01)
 of [Prof. O. A. Pavlov](https://orcid.org/0000-0002-6524-6410)
-and [Bachelor M. Ye. Kyselov](https://orcid.org/0009-0005-3686-3419):
+and [M. Ye. Kyselov](https://orcid.org/0009-0005-3686-3419):
 
 #### 2.3.1 Strict Priority (`CenterLinearFirst`)
 
