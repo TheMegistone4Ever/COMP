@@ -456,13 +456,13 @@ pip install -i https://test.pypi.org/simple/ lp-comp
 
   <img src="images/pypi_test_uploaded.png" alt="lp-comp on TestPyPI" width="800"/>
 
-After installation, User can verify it by checking User’s installed packages (e.g., `pip list` or in User’s IDE).
+After installation, you can verify it by checking your installed packages (e.g., with `pip list` or in your IDE).
 
   <img src="images/pypi_packages_installed.png" alt="lp-comp installed in PyCharm" width="800"/>
 
 ### 4.2. Setup for Development or Running from Source
 
-If a User wants to contribute to the project, run examples directly from the source code, or modify the library, follow
+If you want to contribute to the project, run examples directly from the source code, or modify the library, follow
 these steps:
 
 #### 4.2.1. Clone Repository
@@ -495,7 +495,7 @@ Install the required Python packages using pip:
 pip install -r requirements.txt
 ```
 
-For development, including building and publishing the package, User might also want to install:
+For development, including building and publishing the package, you might also want to install:
 
 ```bash
 pip install build twine
@@ -526,7 +526,7 @@ The `examples/` directory contains scripts to demonstrate core functionalities.
   <img src="images/ui_tab_results.png" alt="Console output from main.py showing partial results table" width="800"/>
   *(Note: This image shows GUI results tab, but the console output format is similar in structure.)*
 
-  If User have installed `lp-comp` via pip into an environment, User can test its core functionality by adapting
+  If you have installed `lp-comp` via pip into an environment, you can test its core functionality by adapting
   `examples/main.py` to run in that environment.
   The images in the [Publishing to PyPI](#10-publishing-to-pypi-for-maintainers) section show this kind of verification.
 
@@ -540,11 +540,11 @@ The GUI provides an interactive way to work with the COMP library.
       python examples/run_gui.py
       ```
     * **After installing the package via pip:**
-      If an entry point script (`comp-gui`) was configured during installation
+      If an entry point script (`comp-gui`) was configured during installation:
       ```bash
       comp-gui 
       ```
-      Alternatively, User can usually run the GUI module directly:
+      Alternatively, you can usually run the GUI module directly:
       ```bash
       python -m comp.gui_launcher
       ```
@@ -760,7 +760,7 @@ COMP/
     * `assertions.py`: Custom assertion functions for input validation.
     * `helpers.py`: String formatting (`stringify`, `tab_out`), LP sum utilities.
     * `json_base_serializer.py`: Custom JSON serializer for numpy arrays, enums, etc., and a `save_to_json` utility.
-* **`comp.ui`**: PyQt5 based Graphical User Interface.
+* **`comp.ui`**: PyQt5-based graphical user interface.
     * `main_window.py` (`MainWindow`): The main application window, hosting tabs.
     * `data_load_tab.py` (`DataLoadTab`): Tab for loading data from JSON.
     * `config_run_tab.py` (`ConfigRunTab`): Tab for configuring center parameters and running calculations.
@@ -788,7 +788,7 @@ COMP/
 ## 8. Visualization of Empirical Analysis
 
 The plots below visualize data related to the empirical complexity analysis of the simplex method, which informs the
-parallelization heuristically used in COMP.
+parallelization heuristic used in COMP.
 `W1` and `W2` refer to different datasets used during the empirical study.
 
 *3D Plot - General Mixed Model (Linear Scale) - W1:*
@@ -841,14 +841,14 @@ python -m unittest tests.test_core
 ## 10. Publishing to PyPI (For Maintainers)
 
 This section outlines the steps to build and publish the `lp-comp` package to PyPI and TestPyPI.
-Ensure User have `build` and `twine` installed (`pip install build twine`).
+Ensure you have `build` and `twine` installed (`pip install build twine`).
 
 ### 10.1. Clean Previous Builds
 
 Before creating new distribution files, it is good practice to remove any old ones from the `dist/`, `build/`, and
 `*.egg-info` directories.
 
-*(Example PowerShell commands as shown in User’s screenshot, adapt as needed for User’s OS/shell)*
+*(Example PowerShell commands as shown in the screenshot, adapt as needed for your OS/shell)*
 
 ```powershell
 if (Test-Path -Path "build") { Remove-Item -Recurse -Force "build" }
@@ -882,7 +882,7 @@ Upload the distributions to TestPyPI to ensure everything works correctly before
 twine upload --repository testpypi dist/*
 ```
 
-User will be prompted for User’s TestPyPI username and password (or API token).
+You will be prompted for your TestPyPI username and password (or API token).
 <img src="images/pypi_test_upload.png" alt="Uploading to TestPyPI" width="800"/>
 
 #### 10.3.2. Install from TestPyPI and Verify
@@ -898,19 +898,19 @@ pip list # Check if lp-comp and dependencies are installed
 <img src="images/pypi_test_env_check.png" alt="Installing and checking from TestPyPI" width="800"/>
 
 Run an example script (e.g., `examples/main.py`, ensuring it uses the installed package) to verify functionality.
-User might need to adapt paths or copy necessary example files (`examples/main.py`,
-`examples/center_data_generated.json`) to User’s test location if running outside the source tree.
+You might need to adapt paths or copy necessary example files (`examples/main.py`,
+`examples/center_data_generated.json`) to your test location if running outside the source tree.
 <img src="images/pypi_test_sol_check.png" alt="Running example with TestPyPI version" width="800"/>
 
 ### 10.4. Publish to PyPI (Main Release)
 
-Once a User is confident that the package is working correctly, upload it to the official Python Package Index (PyPI).
+Once you are confident that the package is working correctly, upload it to the official Python Package Index (PyPI).
 
 ```bash
 twine upload dist/*
 ```
 
-User will be prompted for User’s PyPI username and password (or API token).
+You will be prompted for your PyPI username and password (or API token).
 <img src="images/pypi_upload.png" alt="Uploading to PyPI" width="800"/>
 
 ### 10.5. Verify Installation from PyPI
@@ -925,7 +925,7 @@ pip list # Check if lp-comp and dependencies are installed
 
 <img src="images/pypi_env_check.png" alt="Installing and checking from PyPI" width="800"/>
 
-User can also run an example to confirm, similar to the TestPyPI verification.
+You can also run an example to confirm, similar to the TestPyPI verification.
 <img src="images/pypi_sol_check.png" alt="Running example with PyPI version" width="800"/>
 
 ## 11. License
